@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import React from "react";
 import { ethers } from "ethers";
-import { Button, notification, Modal, Form, Input, InputNumber } from "antd";
+import { Button, notification, Modal, Form, Input } from "antd";
 
 const RPC = "https://rpc.buildbear.io/outstanding-juggernaut-05cd9cc5";
 
