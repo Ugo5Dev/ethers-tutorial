@@ -14,13 +14,11 @@ const Component: React.FC = () => {
     notification.destroy();
     try {
       const values = await form.getFieldsValue();
-      let v = values.value;
-      if (v.startsWith("[") && v.endsWith("]")) {
-        try {
-          v = new Uint8Array(JSON.parse(v));
-        } catch (error) {}
-      }
-      const value = ethers.hexlify(v);
+      const value = ethers.hexlify(
+        values.value.includes("new Uint8Array")
+          ? eval(values.value)
+          : values.value
+      );
 
       notification.success({
         duration: 0,
@@ -63,7 +61,11 @@ const Component: React.FC = () => {
           wrapperCol={{ span: 20 }}
           autoComplete="off"
         >
-          <Form.Item initialValue="[89, 47, 167]" label="输入" name="value">
+          <Form.Item
+            initialValue="new Uint8Array([89, 47, 167])"
+            label="输入"
+            name="value"
+          >
             <Input />
           </Form.Item>
         </Form>

@@ -40,6 +40,7 @@ const Component: React.FC = () => {
           value: ethers.parseEther(String(values.eth)),
         });
         notification.success({
+          duration: 0,
           message: `交易已发送: ${tx.hash}`,
         });
 
@@ -77,7 +78,7 @@ const Component: React.FC = () => {
   return (
     <>
       <Modal
-        title="查询信息"
+        title="转账"
         open={isModalOpen}
         onOk={handleOk}
         onCancel={handleCancel}
